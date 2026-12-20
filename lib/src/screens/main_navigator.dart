@@ -1,7 +1,8 @@
-// PineBin - Grove tabs
+// OakPress - Press tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
+import '../utils/kit_theme.dart';
 import 'business_dashboard.dart';
 import 'equipment_catalog.dart';
 import 'rental_list_view.dart';
@@ -19,39 +20,68 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Press', 'Oaks', 'Casks', 'Keepers'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.park_outlined),
-            selectedIcon: Icon(Icons.park),
-            label: 'Grove',
+          Material(
+            color: KitTheme.oak,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < labels.length; i++)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: InkWell(
+                            onTap: () {
+                              ref.read(navigationIndexProvider.notifier).state =
+                                  i;
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              decoration: BoxDecoration(
+                                color: currentIndex == i
+                                    ? KitTheme.cider
+                                    : Colors.transparent,
+                                border: Border.all(
+                                  color: currentIndex == i
+                                      ? KitTheme.cider
+                                      : const Color(0xFF6B5130),
+                                ),
+                              ),
+                              child: Text(
+                                labels[i],
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Palatino',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: currentIndex == i
+                                      ? KitTheme.oak
+                                      : KitTheme.cream,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.spa_outlined),
-            selectedIcon: Icon(Icons.spa),
-            label: 'Cones',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: 'Bins',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.hiking_outlined),
-            selectedIcon: Icon(Icons.hiking),
-            label: 'Rangers',
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),

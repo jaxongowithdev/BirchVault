@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = PineBin
+PRODUCT_NAME = OakPress
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.pinebin.cones
+PRODUCT_BUNDLE_IDENTIFIER = com.oakpress.casks
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 PineBin Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 OakPress Studio. All rights reserved.

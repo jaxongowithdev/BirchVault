@@ -1,4 +1,4 @@
-// PineBin - Main App Entry Point
+// OakPress - Main App Entry Point
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -29,7 +29,7 @@ class UserScreen extends ConsumerWidget {
         }
 
         return MaterialApp(
-          title: 'PineBin',
+          title: 'OakPress',
           debugShowCheckedModeBanner: false,
           theme: KitTheme.lightTheme,
           darkTheme: KitTheme.darkTheme,
@@ -38,7 +38,7 @@ class UserScreen extends ConsumerWidget {
         );
       },
       loading: () => MaterialApp(
-        title: 'PineBin',
+        title: 'OakPress',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         darkTheme: KitTheme.darkTheme,
@@ -49,7 +49,7 @@ class UserScreen extends ConsumerWidget {
         ),
       ),
       error: (error, stack) => MaterialApp(
-        title: 'PineBin',
+        title: 'OakPress',
         debugShowCheckedModeBanner: false,
         theme: KitTheme.lightTheme,
         home: Scaffold(

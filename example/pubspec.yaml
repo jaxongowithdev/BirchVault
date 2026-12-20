@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "PineBin - Grove cone book"
+description: "OakPress - Oak cider press book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

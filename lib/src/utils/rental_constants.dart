@@ -1,4 +1,4 @@
-// PineBin - Rental Constants
+// OakPress - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Needle',
-    'Cone',
-    'Bark',
-    'Resin',
-    'Pitch',
-    'Spruce',
-    'Fir',
-    'Other Pines',
+    'Cider',
+    'Oak',
+    'Vinegar',
+    'Mash',
+    'Pomace',
+    'Must',
+    'Lees',
+    'Other Oaks',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

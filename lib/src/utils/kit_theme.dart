@@ -1,131 +1,114 @@
-// PineBin - Grove theme
+// OakPress - Cider press theme
 import 'package:flutter/material.dart';
 
 class KitTheme {
-  static const Color pine = Color(0xFF1B4332);
-  static const Color bark = Color(0xFF8B5E3C);
-  static const Color cream = Color(0xFFF3EDE2);
-  static const Color paper = Color(0xFFF8F4EC);
-  static const Color ink = Color(0xFF1C1915);
-  static const Color line = Color(0xFFD9CBB8);
+  static const Color oak = Color(0xFF3D2914);
+  static const Color cider = Color(0xFFC4A35A);
+  static const Color cream = Color(0xFFF6EFE2);
+  static const Color paper = Color(0xFFFBF6EC);
+  static const Color ink = Color(0xFF24180E);
+  static const Color line = Color(0xFFD8C7A4);
 
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: paper,
-      fontFamily: 'Georgia',
+      fontFamily: 'Palatino',
       colorScheme: const ColorScheme(
         brightness: Brightness.light,
-        primary: pine,
+        primary: oak,
         onPrimary: cream,
-        secondary: bark,
-        onSecondary: cream,
+        secondary: cider,
+        onSecondary: oak,
         error: Color(0xFF9B2226),
         onError: Colors.white,
         surface: cream,
         onSurface: ink,
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: pine,
+        backgroundColor: oak,
         foregroundColor: cream,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
-          fontFamily: 'Georgia',
+          fontFamily: 'Palatino',
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: cream,
         ),
-        iconTheme: IconThemeData(color: cream),
+        iconTheme: IconThemeData(color: cider),
       ),
       cardTheme: CardThemeData(
         color: cream,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+          borderRadius: BorderRadius.all(Radius.circular(4)),
           side: BorderSide(color: line),
         ),
       ),
       dividerTheme: const DividerThemeData(color: line, space: 1),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: bark,
-        foregroundColor: cream,
+        backgroundColor: cider,
+        foregroundColor: oak,
         elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: pine,
+          backgroundColor: oak,
           foregroundColor: cream,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: cream,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: line),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(4),
           borderSide: const BorderSide(color: line),
         ),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: cream,
-        indicatorColor: pine,
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
-            fontFamily: 'Georgia',
-            fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? pine : const Color(0xFF6F6558),
-          );
-        }),
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return IconThemeData(color: selected ? cream : pine);
-        }),
       ),
     );
   }
 
   static ThemeData get darkTheme {
-    const night = Color(0xFF10261C);
-    const card = Color(0xFF1B4332);
+    const night = Color(0xFF1A120A);
+    const card = Color(0xFF3D2914);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: night,
-      fontFamily: 'Georgia',
+      fontFamily: 'Palatino',
       colorScheme: const ColorScheme(
         brightness: Brightness.dark,
-        primary: Color(0xFF95D5B2),
-        onPrimary: Color(0xFF10261C),
-        secondary: Color(0xFFD4A373),
-        onSecondary: Color(0xFF10261C),
+        primary: Color(0xFFC4A35A),
+        onPrimary: Color(0xFF1A120A),
+        secondary: Color(0xFFE6D3A3),
+        onSecondary: Color(0xFF1A120A),
         error: Color(0xFFFFB4AB),
         onError: Color(0xFF690005),
         surface: card,
-        onSurface: Color(0xFFF3EDE2),
+        onSurface: Color(0xFFF6EFE2),
       ),
       appBarTheme: const AppBarTheme(
-        centerTitle: true,
+        centerTitle: false,
         elevation: 0,
         backgroundColor: night,
-        foregroundColor: Color(0xFFF3EDE2),
+        foregroundColor: Color(0xFFF6EFE2),
         titleTextStyle: TextStyle(
-          fontFamily: 'Georgia',
+          fontFamily: 'Palatino',
           fontSize: 22,
           fontWeight: FontWeight.w700,
-          color: Color(0xFFF3EDE2),
+          color: Color(0xFFF6EFE2),
         ),
       ),
     );
