@@ -1,4 +1,4 @@
-// AmberVault - Settings Screen
+// CedarBin - Settings Screen
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -14,7 +14,7 @@ import '../services/demo_data_service.dart';
 import '../services/backup_service.dart';
 
 const String privacyPolicyUrl =
-    'https://freeprivacyone.netdummy.org/AMBERVAULT_privacy.html';
+    'https://freeprivacyone.netdummy.org/CEDARBIN_privacy.html';
 
 class AppPreferences extends ConsumerWidget {
   const AppPreferences({super.key});
@@ -40,12 +40,12 @@ class AppPreferences extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.business),
-              title: const Text('Vault Name'),
+              title: const Text('Binroom Name'),
               subtitle: Text(settings.businessName),
               trailing: const Icon(Icons.edit),
               onTap: () => _showEditDialog(
                 context,
-                'Vault Name',
+                'Binroom Name',
                 settings.businessName,
                 (value) async {
                   await database.updateSettings(
@@ -266,7 +266,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.download),
               title: const Text('Export Reports'),
-              subtitle: const Text('Export loan data as CSV'),
+              subtitle: const Text('Export hold data as CSV'),
               onTap: () async {
                 try {
                   final rentals = await database.getAllRentalOrders();
@@ -274,7 +274,7 @@ class AppPreferences extends ConsumerWidget {
 
                   // Create CSV content
                   final csv = StringBuffer();
-                  csv.writeln('Loan Number,Keeper,Start Date,Return Date,Status,Amount,Fee');
+                  csv.writeln('Hold Number,Steward,Start Date,Return Date,Status,Amount,Fee');
 
                   for (final rental in rentals) {
                     final customer = customers.firstWhere((c) => c.id == rental.customerId);
@@ -296,7 +296,7 @@ class AppPreferences extends ConsumerWidget {
                   final file = File(filePath);
                   await file.writeAsString(csv.toString());
 
-                  await Share.shareXFiles([XFile(filePath)], text: 'Loans Report');
+                  await Share.shareXFiles([XFile(filePath)], text: 'Holds Report');
 
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -323,7 +323,7 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.cloud_download),
               title: const Text('Load Demo Data'),
-              subtitle: const Text('Add sample ambers, keepers, and loans'),
+              subtitle: const Text('Add sample chests, stewards, and holds'),
               onTap: () async {
                 final database = ref.read(databaseProvider);
                 final demoService = DemoDataService(database);
@@ -349,13 +349,13 @@ class AppPreferences extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.delete_sweep, color: Colors.red),
               title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Delete all ambers, keepers, and loans'),
+              subtitle: const Text('Delete all chests, stewards, and holds'),
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear All Data'),
-                    content: const Text('Are you sure? This will delete ALL ambers, keepers, and loans. This action cannot be undone.'),
+                    content: const Text('Are you sure? This will delete ALL chests, stewards, and holds. This action cannot be undone.'),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
@@ -407,13 +407,13 @@ class AppPreferences extends ConsumerWidget {
                   title: const Text('Privacy Policy'),
                   content: const SingleChildScrollView(
                     child: Text(
-                      'AmberVault Privacy Policy\n$privacyPolicyUrl\n\n'
+                      'CedarBin Privacy Policy\n$privacyPolicyUrl\n\n'
                       '1. Data Storage:\n'
                       'All your data is stored locally on your device. We do not collect, transmit, or store any data on external servers.\n\n'
                       '2. Offline Operation:\n'
-                      'AmberVault works completely offline. No internet connection is required or used.\n\n'
+                      'CedarBin works completely offline. No internet connection is required or used.\n\n'
                       '3. Data Ownership:\n'
-                      'You own all data created in AmberVault. You can export, backup, and delete your data at any time.\n\n'
+                      'You own all data created in CedarBin. You can export, backup, and delete your data at any time.\n\n'
                       '4. No Tracking:\n'
                       'We do not use analytics, tracking, or advertising services.\n\n'
                       '5. Backups:\n'
@@ -442,7 +442,7 @@ class AppPreferences extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('AmberVault Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Text('CedarBin Support\n', style: TextStyle(fontWeight: FontWeight.bold)),
                         Text('Version: 1.0.0\n'),
                         Text('Need help?\n'),
                         Text('• Check the user guide in each section\n'),
@@ -450,14 +450,14 @@ class AppPreferences extends ConsumerWidget {
                         Text('• Backup your data regularly\n'),
                         SizedBox(height: 16),
                         Text('Features:\n', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('✓ Amber Management\n'),
-                        Text('✓ Keeper Management\n'),
+                        Text('✓ Chest Management\n'),
+                        Text('✓ Steward Management\n'),
                         Text('✓ Order Tracking\n'),
-                        Text('✓ Amber Return\n'),
-                        Text('✓ Amber Fee Records\n'),
+                        Text('✓ Chest Return\n'),
+                        Text('✓ Chest Fee Records\n'),
                         Text('✓ Backup & Restore\n'),
                         SizedBox(height: 16),
-                        Text('Thank you for using AmberVault!'),
+                        Text('Thank you for using CedarBin!'),
                       ],
                     ),
                   ),
@@ -610,7 +610,7 @@ class AppPreferences extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Loan Reminder'),
+        title: const Text('Hold Reminder'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: days.map((day) {

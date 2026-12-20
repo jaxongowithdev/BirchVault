@@ -1,4 +1,4 @@
-// AmberVault - Rental Constants
+// CedarBin - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Honey',
-    'Cognac',
-    'Cherry',
-    'Lemon',
-    'Moss',
-    'Resin',
-    'Fossil',
-    'Other Ambers',
+    'Heartwood',
+    'Sapwood',
+    'Knot',
+    'Bark',
+    'Needle',
+    'Cone',
+    'Root',
+    'Other Chests',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

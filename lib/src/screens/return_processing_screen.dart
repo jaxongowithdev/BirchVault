@@ -1,4 +1,4 @@
-// AmberVault - Amber Return Screen
+// CedarBin - Chest Return Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Return Amber'),
+        title: const Text('Return Chest'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No ambers on this loan'));
+            return const Center(child: Text('No chests on this hold'));
           }
 
           final rentalItems = snapshot.data!;
@@ -344,7 +344,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _damageDescriptionController,
                   decoration: const InputDecoration(
                     labelText: 'Damage Description (If any)',
-                    hintText: 'Describe amber condition issues',
+                    hintText: 'Describe chest condition issues',
                     prefixIcon: Icon(Icons.report_problem),
                   ),
                   maxLines: 2,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Return Amber', style: TextStyle(fontSize: 16)),
+                    child: Text('Return Chest', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

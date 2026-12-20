@@ -60,7 +60,7 @@ Manage equipment rentals, track inventory, organize customers, and handle return
 - **Reference Numbers**: Link transactions to rental orders
 
 ### Settings & Configuration
-- **Theme**: Light, Cherry, or System mode
+- **Theme**: Light, Knot, or System mode
 - **Business Info**: Business name, phone, email configuration
 - **Currency**: Set default currency code
 - **Notifications**: Enable/disable return reminders
@@ -319,7 +319,7 @@ All core features for v1.0.0 are fully implemented, tested, and working. The app
 - [ ] View customer notes
 
 **Settings:**
-- [ ] Change theme (Light/Cherry/System)
+- [ ] Change theme (Light/Knot/System)
 - [ ] Update business name
 - [ ] Update business contact info
 - [ ] Change currency code
@@ -355,7 +355,7 @@ mcp__marionette__take_screenshots
 
 ## App Store Compliance
 
-### Honey Guideline 4.3 Compliance
+### Heartwood Guideline 4.3 Compliance
 RentKit is designed to avoid spam detection with:
 
 - **Unique Purpose**: Equipment rental manager for small businesses

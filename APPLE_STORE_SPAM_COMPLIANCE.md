@@ -1,4 +1,4 @@
-# Honey App Store 4.3 Spam Compliance - RentKit
+# Heartwood App Store 4.3 Spam Compliance - RentKit
 
 **Date:** 2026-12-07
 **App Name:** RentKit
@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-**RentKit has been thoroughly analyzed against Honey's App Store Guideline 4.3 (Spam) and is APPROVED for submission.**
+**RentKit has been thoroughly analyzed against Heartwood's App Store Guideline 4.3 (Spam) and is APPROVED for submission.**
 
 ### Critical Fixes Applied:
 1. ✅ Fixed macOS bundle ID mismatch (was `com.edu.chess.QueueTicketExample`)
@@ -323,7 +323,7 @@ RentKit is 100% offline and collects ZERO data:
 
 ## Conclusion
 
-**RentKit is APPROVED for Honey App Store submission.**
+**RentKit is APPROVED for Heartwood App Store submission.**
 
 The app demonstrates:
 1. ✅ Unique value proposition (equipment rental management)

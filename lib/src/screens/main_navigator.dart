@@ -1,4 +1,4 @@
-// AmberVault - Vault tabs
+// CedarBin - Binroom tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -19,63 +19,39 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Vault', 'Ambers', 'Loans', 'Keepers'];
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          SafeArea(
-            bottom: false,
-            child: Container(
-              color: const Color(0xFF143D2C),
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-              child: Row(
-                children: [
-                  for (var i = 0; i < labels.length; i++)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: Material(
-                          color: currentIndex == i
-                              ? const Color(0xFFE0A106)
-                              : const Color(0xFF1E5340),
-                          borderRadius: BorderRadius.circular(20),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(20),
-                            onTap: () {
-                              ref.read(navigationIndexProvider.notifier).state =
-                                  i;
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Text(
-                                labels[i],
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontFamily: 'Optima',
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: currentIndex == i
-                                      ? const Color(0xFF143D2C)
-                                      : const Color(0xFFF7F1E1),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            selectedIcon: Icon(Icons.inventory_2),
+            label: 'Binroom',
           ),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(index: currentIndex, children: screens),
-                const _ShotTour(),
-              ],
-            ),
+          NavigationDestination(
+            icon: Icon(Icons.weekend_outlined),
+            selectedIcon: Icon(Icons.weekend),
+            label: 'Chests',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bookmark_border),
+            selectedIcon: Icon(Icons.bookmark),
+            label: 'Holds',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.badge_outlined),
+            selectedIcon: Icon(Icons.badge),
+            label: 'Stewards',
           ),
         ],
       ),

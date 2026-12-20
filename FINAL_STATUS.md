@@ -26,7 +26,7 @@
 - ✅ **Drift Database** - 9 tables with relationships
 - ✅ **Riverpod Providers** - State management
 - ✅ **Material Design 3** - Modern UI
-- ✅ **Cherry/Light Theme** - Full theme support
+- ✅ **Knot/Light Theme** - Full theme support
 
 ### Code Quality
 ```bash
