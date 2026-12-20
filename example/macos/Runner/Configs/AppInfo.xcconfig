@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = CedarBin
+PRODUCT_NAME = GrainLoft
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.cedarbin.chests
+PRODUCT_BUNDLE_IDENTIFIER = com.grainloft.grains
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 CedarBin Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 GrainLoft Studio. All rights reserved.

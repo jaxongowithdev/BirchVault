@@ -1,4 +1,4 @@
-// CedarBin - Equipment Order (Add/Edit)
+// GrainLoft - Equipment Order (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Chest updated'
-                : 'Chest added'),
+                ? 'Grain updated'
+                : 'Grain added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Chest' : 'Add Chest'),
+        title: Text(widget.equipmentId != null ? 'Edit Grain' : 'Add Grain'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Chest Name *',
-                      hintText: 'e.g., Bark Heartwood Chest',
+                      labelText: 'Grain Name *',
+                      hintText: 'e.g., Rye Wheat Grain',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a chest name';
+                        return 'Please enter a grain name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., CDB-BEA-12',
+                      hintText: 'e.g., GRL-BEA-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What this chest is for',
+                      hintText: 'What this grain is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Hold Rate *',
+                            labelText: 'Sack Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Chest fee *',
+                      labelText: 'Grain fee *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a chest fee amount';
+                        return 'Please enter a grain fee amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Chest fee must be 0 or greater';
+                        return 'Grain fee must be 0 or greater';
                       }
                       return null;
                     },
@@ -439,8 +439,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                   TextFormField(
                     controller: _locationController,
                     decoration: const InputDecoration(
-                      labelText: 'Binroom Location (Optional)',
-                      hintText: 'e.g., Binroom B, bin 2',
+                      labelText: 'Loft Location (Optional)',
+                      hintText: 'e.g., Loft B, bin 2',
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Chest' : 'Add Chest',
+                        widget.equipmentId != null ? 'Update Grain' : 'Add Grain',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

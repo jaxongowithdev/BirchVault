@@ -1,5 +1,5 @@
 name: user_screen
-description: "CedarBin - Offline binroom chest book. Track chests, stewards, holds, chest fees, and return dates on device. No sign-in and no network."
+description: "GrainLoft - Offline loft grain book. Track grains, keepers, sacks, grain fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

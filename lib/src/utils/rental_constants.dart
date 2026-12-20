@@ -1,4 +1,4 @@
-// CedarBin - Rental Constants
+// GrainLoft - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Heartwood',
-    'Sapwood',
-    'Knot',
-    'Bark',
-    'Needle',
-    'Cone',
-    'Root',
-    'Other Chests',
+    'Wheat',
+    'Barley',
+    'Oat',
+    'Rye',
+    'Corn',
+    'Millet',
+    'Sorghum',
+    'Other Grains',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

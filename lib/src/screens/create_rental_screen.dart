@@ -1,4 +1,4 @@
-// CedarBin - Open Hold Screen
+// GrainLoft - Open Sack Screen
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCustomerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a steward')),
+        const SnackBar(content: Text('Please select a keeper')),
       );
       return;
     }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one chest')),
+        const SnackBar(content: Text('Please add at least one grain')),
       );
       return;
     }
@@ -138,7 +138,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Open Hold'),
+        title: const Text('Open Sack'),
         actions: [
           if (_isLoading)
             const Center(
@@ -166,20 +166,20 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
           children: [
             // Customer Selection
             Text(
-              'Steward',
+              'Keeper',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             customersAsync.when(
               data: (customers) {
                 if (customers.isEmpty) {
-                  return const Text('No stewards found. Add a steward first.');
+                  return const Text('No keepers found. Add a keeper first.');
                 }
                 return DropdownButtonFormField<int>(
                   key: const ValueKey('customer_dropdown'),
                   value: _selectedCustomerId,
                   decoration: const InputDecoration(
-                    labelText: 'Select Steward *',
+                    labelText: 'Select Keeper *',
                     prefixIcon: Icon(Icons.person),
                   ),
                   items: customers.map((customer) {
@@ -192,19 +192,19 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                     setState(() => _selectedCustomerId = value);
                   },
                   validator: (value) {
-                    if (value == null) return 'Please select a steward';
+                    if (value == null) return 'Please select a keeper';
                     return null;
                   },
                 );
               },
               loading: () => const LinearProgressIndicator(),
-              error: (_, __) => const Text('Error loading stewards'),
+              error: (_, __) => const Text('Error loading keepers'),
             ),
             const SizedBox(height: 24),
 
             // Rental Period
             Text(
-              'Hold Period',
+              'Sack Period',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -251,7 +251,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Chests',
+                  'Grains',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton.icon(
@@ -271,7 +271,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
-                  child: Text('No chests added yet'),
+                  child: Text('No grains added yet'),
                 ),
               )
             else
@@ -306,7 +306,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 16),
             _SummaryRow(
-              label: 'Hold Fee',
+              label: 'Sack Fee',
               value: '\$${_totalRentalCharge.toStringAsFixed(2)}',
             ),
             const SizedBox(height: 8),
@@ -321,7 +321,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 8),
             _SummaryRow(
-              label: 'Chest fee',
+              label: 'Grain fee',
               value: '\$${_totalDeposit.toStringAsFixed(2)}',
               isBold: true,
             ),
@@ -339,7 +339,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               controller: _notesController,
               decoration: const InputDecoration(
                 labelText: 'Notes (Optional)',
-                hintText: 'Notes about this hold',
+                hintText: 'Notes about this sack',
               ),
               maxLines: 3,
             ),
@@ -350,7 +350,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               onPressed: _isLoading ? null : _saveRental,
               child: const Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Open Hold', style: TextStyle(fontSize: 16)),
+                child: Text('Open Sack', style: TextStyle(fontSize: 16)),
               ),
             ),
           ],
@@ -367,13 +367,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add Chest'),
+          title: const Text('Add Grain'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 value: selectedEquipmentId,
-                decoration: const InputDecoration(labelText: 'Chests'),
+                decoration: const InputDecoration(labelText: 'Grains'),
                 items: equipment
                     .where((e) => e.status == RentalConstants.equipmentAvailable)
                     .map((e) {

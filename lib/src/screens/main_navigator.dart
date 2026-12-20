@@ -1,7 +1,8 @@
-// CedarBin - Binroom tabs
+// GrainLoft - Loft tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
+import '../utils/kit_theme.dart';
 import 'business_dashboard.dart';
 import 'equipment_catalog.dart';
 import 'rental_list_view.dart';
@@ -19,39 +20,62 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
+    const labels = ['Loft', 'Grains', 'Sacks', 'Keepers'];
 
     return Scaffold(
-      body: Stack(
+      body: Column(
         children: [
-          IndexedStack(index: currentIndex, children: screens),
-          const _ShotTour(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
-          ref.read(navigationIndexProvider.notifier).state = index;
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: 'Binroom',
+          SafeArea(
+            bottom: false,
+            child: Container(
+              color: KitTheme.navy,
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+              child: Row(
+                children: [
+                  for (var i = 0; i < labels.length; i++)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: GestureDetector(
+                          onTap: () {
+                            ref.read(navigationIndexProvider.notifier).state = i;
+                          },
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            decoration: BoxDecoration(
+                              color: currentIndex == i
+                                  ? KitTheme.wheat
+                                  : const Color(0xFF163154),
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                            child: Text(
+                              labels[i],
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Baskerville',
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: currentIndex == i
+                                    ? KitTheme.navy
+                                    : KitTheme.cream,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.weekend_outlined),
-            selectedIcon: Icon(Icons.weekend),
-            label: 'Chests',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bookmark_border),
-            selectedIcon: Icon(Icons.bookmark),
-            label: 'Holds',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.badge_outlined),
-            selectedIcon: Icon(Icons.badge),
-            label: 'Stewards',
+          Expanded(
+            child: Stack(
+              children: [
+                IndexedStack(index: currentIndex, children: screens),
+                const _ShotTour(),
+              ],
+            ),
           ),
         ],
       ),
