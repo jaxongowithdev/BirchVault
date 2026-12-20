@@ -1,4 +1,4 @@
-// OakPress - Dashboard Screen
+// BirchVault - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -23,8 +23,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('OakPress'),
-          error: (_, __) => const Text('OakPress'),
+          loading: () => const Text('BirchVault'),
+          error: (_, __) => const Text('BirchVault'),
         ),
         actions: [
           IconButton(
@@ -43,35 +43,37 @@ class BusinessDashboard extends ConsumerWidget {
           ref.invalidate(rentalOrdersProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
           children: [
             const Text(
-              'CIDER FLOOR',
+              'BIRCH ROOM',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Palatino',
-                letterSpacing: 2.2,
-                fontSize: 12,
-                color: KitTheme.cider,
+                fontFamily: 'Avenir',
+                letterSpacing: 2.6,
+                fontSize: 11,
+                color: KitTheme.brass,
               ),
             ),
             const SizedBox(height: 4),
             const Text(
-              'Oaks under the press',
+              'Birches in the vault',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Palatino',
-                fontSize: 30,
+                fontFamily: 'Avenir',
+                fontSize: 28,
                 fontWeight: FontWeight.w700,
-                color: KitTheme.oak,
-                height: 1.05,
+                color: KitTheme.charcoal,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Oaks, keepers, and returns stay on this device.',
+              'Birches, wardens, and returns stay on this device.',
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Palatino',
-                fontSize: 16,
-                color: Color(0xFF6B5130),
+                fontFamily: 'Avenir',
+                fontSize: 15,
+                color: Color(0xFF6B675F),
               ),
             ),
             const SizedBox(height: 16),
@@ -89,18 +91,25 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.55,
                   children: [
-                    _PressPlank(label: 'Oaks on the floor', value: '$total'),
-                    _PressPlank(label: 'Ready to press', value: '$ready'),
-                    _PressPlank(label: 'Out with keepers', value: '$held'),
-                    _PressPlank(label: 'Resting', value: '$rest'),
+                    _VaultTile(label: 'Birches', value: '$total'),
+                    _VaultTile(label: 'Ready', value: '$ready'),
+                    _VaultTile(label: 'Out', value: '$held'),
+                    _VaultTile(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
+            const SizedBox(height: 10),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -110,10 +119,16 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Column(
+                return GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.55,
                   children: [
-                    _PressPlank(label: 'Open casks', value: '$active'),
-                    _PressPlank(label: 'Overdue', value: '$overdue'),
+                    _VaultTile(label: 'Open chests', value: '$active'),
+                    _VaultTile(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -121,29 +136,56 @@ class BusinessDashboard extends ConsumerWidget {
               error: (error, _) => Text('Error: $error'),
             ),
             const SizedBox(height: 16),
-            _PressAction(
-              key: const ValueKey('add_equipment_button'),
-              label: 'Add Oak',
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const EquipmentFormScreen())),
+            Row(
+              children: [
+                Expanded(
+                  child: _VaultAction(
+                    key: const ValueKey('add_equipment_button'),
+                    label: 'Add Birch',
+                    onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const EquipmentFormScreen())),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _VaultAction(
+                    key: const ValueKey('create_rental_button'),
+                    label: 'Open Chest',
+                    onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const CreateRentalScreen())),
+                  ),
+                ),
+              ],
             ),
-            _PressAction(
-              key: const ValueKey('create_rental_button'),
-              label: 'Open Cask',
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const CreateRentalScreen())),
-            ),
-            _PressAction(
-              key: const ValueKey('add_customer_button'),
-              label: 'Add Keeper',
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const CustomerFormScreen())),
-            ),
-            _PressAction(
-              key: const ValueKey('process_return_button'),
-              label: 'Return Oak',
-              onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const RentalListView())),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: _VaultAction(
+                    key: const ValueKey('add_customer_button'),
+                    label: 'Add Warden',
+                    onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const CustomerFormScreen())),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _VaultAction(
+                    key: const ValueKey('process_return_button'),
+                    label: 'Return Birch',
+                    onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const RentalListView())),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -152,39 +194,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _PressPlank extends StatelessWidget {
+class _VaultTile extends StatelessWidget {
   final String label;
   final String value;
-  const _PressPlank({required this.label, required this.value});
+  const _VaultTile({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: KitTheme.cream,
-        border: Border(
-          left: const BorderSide(color: KitTheme.cider, width: 6),
-          top: BorderSide(color: KitTheme.line),
-          right: BorderSide(color: KitTheme.line),
-          bottom: BorderSide(color: KitTheme.line),
-        ),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: KitTheme.line),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Text(label,
-                style: const TextStyle(
-                    fontFamily: 'Palatino',
-                    color: Color(0xFF6B5130),
-                    fontSize: 16)),
-          ),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Avenir',
+                  color: Color(0xFF6B675F),
+                  fontSize: 13)),
+          const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Palatino',
-                  color: KitTheme.oak,
-                  fontSize: 24,
+                  fontFamily: 'Avenir',
+                  color: KitTheme.charcoal,
+                  fontSize: 26,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -192,31 +230,25 @@ class _PressPlank extends StatelessWidget {
   }
 }
 
-class _PressAction extends StatelessWidget {
+class _VaultAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _PressAction({super.key, required this.label, required this.onPressed});
+  const _VaultAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: SizedBox(
-        width: double.infinity,
-        child: OutlinedButton(
-          onPressed: onPressed,
-          style: OutlinedButton.styleFrom(
-            foregroundColor: KitTheme.oak,
-            side: const BorderSide(color: KitTheme.oak, width: 1.4),
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-          ),
-          child: Text(label,
-              style: const TextStyle(
-                  fontFamily: 'Palatino', fontWeight: FontWeight.w700)),
-        ),
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: KitTheme.charcoal,
+        foregroundColor: KitTheme.birch,
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
+      child: Text(label,
+          style: const TextStyle(
+              fontFamily: 'Avenir', fontWeight: FontWeight.w700)),
     );
   }
 }

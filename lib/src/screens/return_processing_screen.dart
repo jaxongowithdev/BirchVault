@@ -1,4 +1,4 @@
-// OakPress - Oak Return Screen
+// BirchVault - Birch Return Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -134,7 +134,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Return Oak'),
+        title: const Text('Return Birch'),
         actions: [
           if (_isLoading)
             const Center(
@@ -163,7 +163,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
           }
 
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('No oaks on this cask'));
+            return const Center(child: Text('No birches on this chest'));
           }
 
           final rentalItems = snapshot.data!;
@@ -344,7 +344,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   controller: _damageDescriptionController,
                   decoration: const InputDecoration(
                     labelText: 'Damage Description (If any)',
-                    hintText: 'Describe oak condition issues',
+                    hintText: 'Describe birch condition issues',
                     prefixIcon: Icon(Icons.report_problem),
                   ),
                   maxLines: 2,
@@ -376,7 +376,7 @@ class _ReturnProcessingScreenState extends ConsumerState<ReturnProcessingScreen>
                   onPressed: _isLoading ? null : _processReturn,
                   child: const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Text('Return Oak', style: TextStyle(fontSize: 16)),
+                    child: Text('Return Birch', style: TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 16),

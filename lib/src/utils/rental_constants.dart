@@ -1,4 +1,4 @@
-// OakPress - Rental Constants
+// BirchVault - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Cider',
-    'Oak',
-    'Vinegar',
-    'Mash',
-    'Pomace',
-    'Must',
-    'Lees',
-    'Other Oaks',
+    'Sap',
+    'Birch',
+    'Leaf',
+    'Twig',
+    'Catkin',
+    'Heart',
+    'Root',
+    'Other Birches',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

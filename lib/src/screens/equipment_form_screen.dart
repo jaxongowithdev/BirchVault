@@ -1,4 +1,4 @@
-// OakPress - Equipment Order (Add/Edit)
+// BirchVault - Equipment Order (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -152,8 +152,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.equipmentId != null
-                ? 'Oak updated'
-                : 'Oak added'),
+                ? 'Birch updated'
+                : 'Birch added'),
           ),
         );
         Navigator.pop(context);
@@ -177,7 +177,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.equipmentId != null ? 'Edit Oak' : 'Add Oak'),
+        title: Text(widget.equipmentId != null ? 'Edit Birch' : 'Add Birch'),
         actions: [
           if (_isLoading)
             const Center(
@@ -215,12 +215,12 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('equipment_name_field'),
                     controller: _nameController,
                     decoration: const InputDecoration(
-                      labelText: 'Oak Name *',
-                      hintText: 'e.g., Mash Cider Oak',
+                      labelText: 'Birch Name *',
+                      hintText: 'e.g., Twig Sap Birch',
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a oak name';
+                        return 'Please enter a birch name';
                       }
                       return null;
                     },
@@ -231,7 +231,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _assetCodeController,
                     decoration: const InputDecoration(
                       labelText: 'Asset Code *',
-                      hintText: 'e.g., OKP-BEA-12',
+                      hintText: 'e.g., BHV-BEA-12',
                     ),
                     textCapitalization: TextCapitalization.characters,
                     validator: (value) {
@@ -305,7 +305,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     controller: _descriptionController,
                     decoration: const InputDecoration(
                       labelText: 'Description (Optional)',
-                      hintText: 'What this oak is for',
+                      hintText: 'What this birch is for',
                     ),
                     maxLines: 3,
                   ),
@@ -346,7 +346,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                           key: const ValueKey('rental_price_field'),
                           controller: _rentalPriceController,
                           decoration: const InputDecoration(
-                            labelText: 'Cask Rate *',
+                            labelText: 'Chest Rate *',
                             hintText: '0.00',
                             prefixText: '\$ ',
                           ),
@@ -392,18 +392,18 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     key: const ValueKey('deposit_field'),
                     controller: _depositController,
                     decoration: const InputDecoration(
-                      labelText: 'Oak fee *',
+                      labelText: 'Birch fee *',
                       hintText: '0.00',
                       prefixText: '\$ ',
                     ),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter a oak fee amount';
+                        return 'Please enter a birch fee amount';
                       }
                       final deposit = double.tryParse(value);
                       if (deposit == null || deposit < 0) {
-                        return 'Oak fee must be 0 or greater';
+                        return 'Birch fee must be 0 or greater';
                       }
                       return null;
                     },
@@ -439,8 +439,8 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                   TextFormField(
                     controller: _locationController,
                     decoration: const InputDecoration(
-                      labelText: 'Press Location (Optional)',
-                      hintText: 'e.g., Press B, cask 2',
+                      labelText: 'Vault Location (Optional)',
+                      hintText: 'e.g., Vault B, chest 2',
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -496,7 +496,7 @@ class _EquipmentFormScreenState extends ConsumerState<EquipmentFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.equipmentId != null ? 'Update Oak' : 'Add Oak',
+                        widget.equipmentId != null ? 'Update Birch' : 'Add Birch',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

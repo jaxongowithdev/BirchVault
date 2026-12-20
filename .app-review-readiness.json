@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample oaks, keepers, and casks. Review notes in com.oakpress.casks.json say so.",
+    "demo_account": "No sign-in. First launch loads sample birches, wardens, and chests. Review notes in com.birchvault.birches.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Press, Oaks, Casks, and Keepers tabs and Settings.",
-    "screenshots_match_build": "srcs/OakPress-press.png, OakPress-oaks.png, OakPress-casks.png, OakPress-keepers.png, and OakPress-press.mov were captured from this build on an iPhone simulator with sample oaks, casks, and keepers on screen.",
+    "review_notes": "Review notes name the Vault, Birches, Chests, and Wardens tabs and Settings.",
+    "screenshots_match_build": "srcs/BirchVault-vault.png, BirchVault-birches.png, BirchVault-chests.png, BirchVault-wardens.png, and BirchVault-vault.mov were captured from this build on an iPhone simulator with sample birches, chests, and wardens on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

@@ -1,5 +1,5 @@
 name: user_screen
-description: "OakPress - Offline press oak book. Track oaks, keepers, casks, oak fees, and return dates on device. No sign-in and no network."
+description: "BirchVault - Offline vault birch book. Track birches, wardens, chests, birch fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

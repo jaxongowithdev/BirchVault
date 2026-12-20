@@ -6,7 +6,7 @@ Semantic Issue (Xcode): Property 'isHighDynamicRange' not found on object of typ
 /Users/.../Pods/SDWebImage/SDWebImage/Core/UIImage+Metadata.m:228:20
 ```
 
-## Lees Cause
+## Root Cause
 SDWebImage dependency conflict with current Xcode version. The `isHighDynamicRange` property requires iOS 17.0+ but the pod is using older iOS SDK.
 
 ## Solutions

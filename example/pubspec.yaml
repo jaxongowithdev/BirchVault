@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "OakPress - Oak cider press book"
+description: "BirchVault - Birch sap vault book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:
