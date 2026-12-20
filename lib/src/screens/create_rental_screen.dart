@@ -1,4 +1,4 @@
-// SaltCrate - Open Crate Screen
+// PineBin - Open Bin Screen
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,13 +62,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedCustomerId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a salter')),
+        const SnackBar(content: Text('Please select a ranger')),
       );
       return;
     }
     if (_items.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please add at least one salt')),
+        const SnackBar(content: Text('Please add at least one cone')),
       );
       return;
     }
@@ -138,7 +138,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Open Crate'),
+        title: const Text('Open Bin'),
         actions: [
           if (_isLoading)
             const Center(
@@ -166,20 +166,20 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
           children: [
             // Customer Selection
             Text(
-              'Salter',
+              'Ranger',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             customersAsync.when(
               data: (customers) {
                 if (customers.isEmpty) {
-                  return const Text('No salters found. Add a salter first.');
+                  return const Text('No rangers found. Add a ranger first.');
                 }
                 return DropdownButtonFormField<int>(
                   key: const ValueKey('customer_dropdown'),
                   value: _selectedCustomerId,
                   decoration: const InputDecoration(
-                    labelText: 'Select Salter *',
+                    labelText: 'Select Ranger *',
                     prefixIcon: Icon(Icons.person),
                   ),
                   items: customers.map((customer) {
@@ -192,19 +192,19 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                     setState(() => _selectedCustomerId = value);
                   },
                   validator: (value) {
-                    if (value == null) return 'Please select a salter';
+                    if (value == null) return 'Please select a ranger';
                     return null;
                   },
                 );
               },
               loading: () => const LinearProgressIndicator(),
-              error: (_, __) => const Text('Error loading salters'),
+              error: (_, __) => const Text('Error loading rangers'),
             ),
             const SizedBox(height: 24),
 
             // Rental Period
             Text(
-              'Crate Period',
+              'Bin Period',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -251,7 +251,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Salts',
+                  'Cones',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 TextButton.icon(
@@ -271,7 +271,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
-                  child: Text('No salts added yet'),
+                  child: Text('No cones added yet'),
                 ),
               )
             else
@@ -306,7 +306,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 16),
             _SummaryRow(
-              label: 'Crate Fee',
+              label: 'Bin Fee',
               value: '\$${_totalRentalCharge.toStringAsFixed(2)}',
             ),
             const SizedBox(height: 8),
@@ -321,7 +321,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
             ),
             const SizedBox(height: 8),
             _SummaryRow(
-              label: 'Salt fee',
+              label: 'Cone fee',
               value: '\$${_totalDeposit.toStringAsFixed(2)}',
               isBold: true,
             ),
@@ -339,7 +339,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               controller: _notesController,
               decoration: const InputDecoration(
                 labelText: 'Notes (Optional)',
-                hintText: 'Notes about this crate',
+                hintText: 'Notes about this bin',
               ),
               maxLines: 3,
             ),
@@ -350,7 +350,7 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
               onPressed: _isLoading ? null : _saveRental,
               child: const Padding(
                 padding: EdgeInsets.all(16),
-                child: Text('Open Crate', style: TextStyle(fontSize: 16)),
+                child: Text('Open Bin', style: TextStyle(fontSize: 16)),
               ),
             ),
           ],
@@ -367,13 +367,13 @@ class _CreateRentalScreenState extends ConsumerState<CreateRentalScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Add Salt'),
+          title: const Text('Add Cone'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<int>(
                 value: selectedEquipmentId,
-                decoration: const InputDecoration(labelText: 'Salts'),
+                decoration: const InputDecoration(labelText: 'Cones'),
                 items: equipment
                     .where((e) => e.status == RentalConstants.equipmentAvailable)
                     .map((e) {

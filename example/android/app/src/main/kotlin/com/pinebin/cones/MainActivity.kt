@@ -1,4 +1,4 @@
-package com.saltcrate.salts
+package com.pinebin.cones
 
 import io.flutter.embedding.android.FlutterActivity
 

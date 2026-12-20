@@ -1,4 +1,4 @@
-// SaltCrate - Rental Constants
+// PineBin - Rental Constants
 class RentalConstants {
   static const String statusDraft = 'draft';
   static const String statusConfirmed = 'confirmed';
@@ -35,14 +35,14 @@ class RentalConstants {
   static const String paymentOther = 'other';
 
   static const List<String> defaultCategories = [
-    'Sea',
-    'Rock',
-    'Flake',
-    'Kosher',
-    'Pink',
-    'Black',
-    'Smoked',
-    'Other Salts',
+    'Needle',
+    'Cone',
+    'Bark',
+    'Resin',
+    'Pitch',
+    'Spruce',
+    'Fir',
+    'Other Pines',
   ];
 
   static const String dateFormat = 'yyyy-MM-dd';

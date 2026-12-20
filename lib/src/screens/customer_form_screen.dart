@@ -1,4 +1,4 @@
-// SaltCrate - Customer Order (Add/Edit)
+// PineBin - Customer Order (Add/Edit)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' as drift;
@@ -103,8 +103,8 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(widget.customerId != null
-                ? 'Salter updated'
-                : 'Salter added'),
+                ? 'Ranger updated'
+                : 'Ranger added'),
           ),
         );
         Navigator.pop(context);
@@ -126,7 +126,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.customerId != null ? 'Edit Salter' : 'Add Salter'),
+        title: Text(widget.customerId != null ? 'Edit Ranger' : 'Add Ranger'),
         actions: [
           if (_isLoading)
             const Center(
@@ -156,7 +156,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                 children: [
                   // Required Information
                   Text(
-                    'Salter Information',
+                    'Ranger Information',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 16),
@@ -171,7 +171,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     textCapitalization: TextCapitalization.words,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a salter name';
+                        return 'Please enter a ranger name';
                       }
                       return null;
                     },
@@ -244,7 +244,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     controller: _notesController,
                     decoration: const InputDecoration(
                       labelText: 'Notes',
-                      hintText: 'Notes about this salter',
+                      hintText: 'Notes about this ranger',
                       prefixIcon: Icon(Icons.note),
                     ),
                     maxLines: 3,
@@ -256,7 +256,7 @@ class _CustomerFormScreenState extends ConsumerState<CustomerFormScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Text(
-                        widget.customerId != null ? 'Update Salter' : 'Add Salter',
+                        widget.customerId != null ? 'Update Ranger' : 'Add Ranger',
                         style: const TextStyle(fontSize: 16),
                       ),
                     ),

@@ -1,5 +1,5 @@
 name: user_screen
-description: "SaltCrate - Offline yard salt book. Track salts, salters, crates, salt fees, and return dates on device. No sign-in and no network."
+description: "PineBin - Offline grove cone book. Track cones, rangers, bins, cone fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

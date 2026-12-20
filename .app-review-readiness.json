@@ -12,10 +12,10 @@
     "iap_reachable_by_reviewer": "n/a"
   },
   "notes": {
-    "demo_account": "No sign-in. First launch loads sample salts, salters, and crates. Review notes in com.saltcrate.salts.json say so.",
+    "demo_account": "No sign-in. First launch loads sample cones, rangers, and bins. Review notes in com.pinebin.cones.json say so.",
     "live_backend": "No backend. Records stay in on-device SQLite.",
-    "review_notes": "Review notes name the Yard, Salts, Crates, and Salters tabs and Settings.",
-    "screenshots_match_build": "srcs/SaltCrate-yard.png, SaltCrate-salts.png, SaltCrate-crates.png, SaltCrate-salters.png, and SaltCrate-yard.mov were captured from this build on an iPhone simulator with sample salts, crates, and salters on screen.",
+    "review_notes": "Review notes name the Grove, Cones, Bins, and Rangers tabs and Settings.",
+    "screenshots_match_build": "srcs/PineBin-grove.png, PineBin-cones.png, PineBin-bins.png, PineBin-rangers.png, and PineBin-grove.mov were captured from this build on an iPhone simulator with sample cones, bins, and rangers on screen.",
     "account_deletion_device_test": "The app does not create a sign-in. Settings includes Clear All Data for records stored on the device.",
     "privacy_labels_match_runtime": "No sign-in, no analytics, no ads, and no network calls. The app uses a system font. The photo library purpose string is absent because the app does not read photos. App privacy nutrition labels must say data is not collected.",
     "iap_reachable_by_reviewer": "The app has no in-app purchases and no subscriptions."

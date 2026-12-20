@@ -7,7 +7,7 @@
 
 // This demonstrates a simple unit test of the Objective-C portion of this plugin's implementation.
 //
-// See https://developer.sea.com/documentation/xctest for more information about using XCTest.
+// See https://developer.needle.com/documentation/xctest for more information about using XCTest.
 
 @interface RunnerTests : XCTestCase
 

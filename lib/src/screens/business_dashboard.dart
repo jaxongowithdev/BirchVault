@@ -1,4 +1,4 @@
-// SaltCrate - Dashboard Screen
+// PineBin - Dashboard Screen
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -23,8 +23,8 @@ class BusinessDashboard extends ConsumerWidget {
       appBar: AppBar(
         title: settingsAsync.when(
           data: (settings) => Text(settings.businessName),
-          loading: () => const Text('SaltCrate'),
-          error: (_, __) => const Text('SaltCrate'),
+          loading: () => const Text('PineBin'),
+          error: (_, __) => const Text('PineBin'),
         ),
         actions: [
           IconButton(
@@ -43,35 +43,35 @@ class BusinessDashboard extends ConsumerWidget {
           ref.invalidate(rentalOrdersProvider);
         },
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
           children: [
             const Text(
-              'SALT YARD',
+              'PINE GROVE',
               style: TextStyle(
-                fontFamily: 'Futura',
-                letterSpacing: 2.6,
+                fontFamily: 'Georgia',
+                letterSpacing: 2.4,
                 fontSize: 12,
-                color: KitTheme.brine,
+                color: KitTheme.bark,
               ),
             ),
             const SizedBox(height: 4),
             const Text(
-              'Crates by the pan',
+              'Cones in the bin',
               style: TextStyle(
-                fontFamily: 'Futura',
-                fontSize: 30,
+                fontFamily: 'Georgia',
+                fontSize: 32,
                 fontWeight: FontWeight.w700,
-                color: KitTheme.charcoal,
+                color: KitTheme.pine,
                 height: 1.05,
               ),
             ),
             const SizedBox(height: 6),
             const Text(
-              'Salts, salters, and returns stay on this device.',
+              'Cones, rangers, and returns stay on this device.',
               style: TextStyle(
-                fontFamily: 'Futura',
-                fontSize: 15,
-                color: Color(0xFF7A746A),
+                fontFamily: 'Georgia',
+                fontSize: 16,
+                color: Color(0xFF6F6558),
               ),
             ),
             const SizedBox(height: 18),
@@ -89,18 +89,21 @@ class BusinessDashboard extends ConsumerWidget {
                     .where(
                         (e) => e.status == RentalConstants.equipmentMaintenance)
                     .length;
-                return Column(
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
                   children: [
-                    _YardRow(label: 'Salts', value: '$total'),
-                    _YardRow(label: 'Ready', value: '$ready'),
-                    _YardRow(label: 'Out', value: '$held'),
-                    _YardRow(label: 'Resting', value: '$rest'),
+                    _GroveChip(label: 'Cones', value: '$total'),
+                    _GroveChip(label: 'Ready', value: '$ready'),
+                    _GroveChip(label: 'Out', value: '$held'),
+                    _GroveChip(label: 'Resting', value: '$rest'),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('Error: $error')),
             ),
+            const SizedBox(height: 10),
             rentalsAsync.when(
               data: (rentals) {
                 final active = rentals
@@ -110,10 +113,12 @@ class BusinessDashboard extends ConsumerWidget {
                   if (r.status != RentalConstants.statusActive) return false;
                   return r.expectedReturnDate.isBefore(DateTime.now());
                 }).length;
-                return Column(
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
                   children: [
-                    _YardRow(label: 'Open crates', value: '$active'),
-                    _YardRow(label: 'Overdue', value: '$overdue'),
+                    _GroveChip(label: 'Open bins', value: '$active'),
+                    _GroveChip(label: 'Overdue', value: '$overdue'),
                   ],
                 );
               },
@@ -125,33 +130,33 @@ class BusinessDashboard extends ConsumerWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                _YardAction(
+                _GroveAction(
                   key: const ValueKey('add_equipment_button'),
-                  label: 'Add Salt',
+                  label: 'Add Cone',
                   onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
                           builder: (_) => const EquipmentFormScreen())),
                 ),
-                _YardAction(
+                _GroveAction(
                   key: const ValueKey('create_rental_button'),
-                  label: 'Open Crate',
+                  label: 'Open Bin',
                   onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
                           builder: (_) => const CreateRentalScreen())),
                 ),
-                _YardAction(
+                _GroveAction(
                   key: const ValueKey('add_customer_button'),
-                  label: 'Add Salter',
+                  label: 'Add Ranger',
                   onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
                           builder: (_) => const CustomerFormScreen())),
                 ),
-                _YardAction(
+                _GroveAction(
                   key: const ValueKey('process_return_button'),
-                  label: 'Return Salt',
+                  label: 'Return Cone',
                   onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -166,40 +171,35 @@ class BusinessDashboard extends ConsumerWidget {
   }
 }
 
-class _YardRow extends StatelessWidget {
+class _GroveChip extends StatelessWidget {
   final String label;
   final String value;
-  const _YardRow({required this.label, required this.value});
+  const _GroveChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      width: 160,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: KitTheme.salt,
-        border: Border(
-          left: BorderSide(color: KitTheme.brine, width: 4),
-          top: BorderSide(color: KitTheme.line),
-          right: BorderSide(color: KitTheme.line),
-          bottom: BorderSide(color: KitTheme.line),
-        ),
+        color: KitTheme.cream,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: KitTheme.line),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Text(label,
-                style: const TextStyle(
-                    fontFamily: 'Futura',
-                    color: KitTheme.charcoal,
-                    fontSize: 16)),
-          ),
+          Text(label,
+              style: const TextStyle(
+                  fontFamily: 'Georgia',
+                  color: Color(0xFF6F6558),
+                  fontSize: 14)),
+          const SizedBox(height: 4),
           Text(value,
               style: const TextStyle(
-                  fontFamily: 'Futura',
-                  color: KitTheme.brine,
-                  fontSize: 22,
+                  fontFamily: 'Georgia',
+                  color: KitTheme.pine,
+                  fontSize: 26,
                   fontWeight: FontWeight.w700)),
         ],
       ),
@@ -207,26 +207,27 @@ class _YardRow extends StatelessWidget {
   }
 }
 
-class _YardAction extends StatelessWidget {
+class _GroveAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
-  const _YardAction({super.key, required this.label, required this.onPressed});
+  const _GroveAction({super.key, required this.label, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: 160,
-      child: OutlinedButton(
+      child: ElevatedButton(
         onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: KitTheme.brine,
-          side: const BorderSide(color: KitTheme.brine, width: 1.4),
-          shape: const RoundedRectangleBorder(),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: KitTheme.pine,
+          foregroundColor: KitTheme.cream,
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           padding: const EdgeInsets.symmetric(vertical: 14),
         ),
         child: Text(label,
             style: const TextStyle(
-                fontFamily: 'Futura', fontWeight: FontWeight.w700)),
+                fontFamily: 'Georgia', fontWeight: FontWeight.w700)),
       ),
     );
   }

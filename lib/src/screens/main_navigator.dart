@@ -1,8 +1,7 @@
-// SaltCrate - Yard tabs
+// PineBin - Grove tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
-import '../utils/kit_theme.dart';
 import 'business_dashboard.dart';
 import 'equipment_catalog.dart';
 import 'rental_list_view.dart';
@@ -20,65 +19,39 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Yard', 'Salts', 'Crates', 'Salters'];
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          SafeArea(
-            bottom: false,
-            child: Container(
-              color: KitTheme.paper,
-              padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
-              child: Row(
-                children: [
-                  for (var i = 0; i < labels.length; i++)
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          ref.read(navigationIndexProvider.notifier).state = i;
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                color: currentIndex == i
-                                    ? KitTheme.brine
-                                    : Colors.transparent,
-                                width: 3,
-                              ),
-                            ),
-                          ),
-                          child: Text(
-                            labels[i],
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontFamily: 'Futura',
-                              fontSize: 15,
-                              fontWeight: currentIndex == i
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: currentIndex == i
-                                  ? KitTheme.brine
-                                  : const Color(0xFF7A746A),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          IndexedStack(index: currentIndex, children: screens),
+          const _ShotTour(),
+        ],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: (index) {
+          ref.read(navigationIndexProvider.notifier).state = index;
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.park_outlined),
+            selectedIcon: Icon(Icons.park),
+            label: 'Grove',
           ),
-          const Divider(height: 1),
-          Expanded(
-            child: Stack(
-              children: [
-                IndexedStack(index: currentIndex, children: screens),
-                const _ShotTour(),
-              ],
-            ),
+          NavigationDestination(
+            icon: Icon(Icons.spa_outlined),
+            selectedIcon: Icon(Icons.spa),
+            label: 'Cones',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            selectedIcon: Icon(Icons.inventory_2),
+            label: 'Bins',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.hiking_outlined),
+            selectedIcon: Icon(Icons.hiking),
+            label: 'Rangers',
           ),
         ],
       ),
