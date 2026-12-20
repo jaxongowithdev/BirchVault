@@ -1,4 +1,4 @@
-package com.grainloft.grains
+package com.saltcrate.salts
 
 import io.flutter.embedding.android.FlutterActivity
 

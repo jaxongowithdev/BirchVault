@@ -4267,7 +4267,7 @@ class $AppSettingsTable extends AppSettings
       'business_name', aliasedName, false,
       type: DriftSqlType.string,
       requiredDuringInsert: false,
-      defaultValue: const Constant('GrainLoft Studio'));
+      defaultValue: const Constant('SaltCrate Studio'));
   static const VerificationMeta _businessPhoneMeta =
       const VerificationMeta('businessPhone');
   @override

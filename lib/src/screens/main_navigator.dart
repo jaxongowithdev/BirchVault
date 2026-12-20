@@ -1,4 +1,4 @@
-// GrainLoft - Loft tabs
+// SaltCrate - Yard tabs
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_providers.dart';
@@ -20,7 +20,7 @@ class MainNavigator extends ConsumerWidget {
       const RentalListView(),
       const CustomerDirectory(),
     ];
-    const labels = ['Loft', 'Grains', 'Sacks', 'Keepers'];
+    const labels = ['Yard', 'Salts', 'Crates', 'Salters'];
 
     return Scaffold(
       body: Column(
@@ -28,38 +28,40 @@ class MainNavigator extends ConsumerWidget {
           SafeArea(
             bottom: false,
             child: Container(
-              color: KitTheme.navy,
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+              color: KitTheme.paper,
+              padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
               child: Row(
                 children: [
                   for (var i = 0; i < labels.length; i++)
                     Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: GestureDetector(
-                          onTap: () {
-                            ref.read(navigationIndexProvider.notifier).state = i;
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            decoration: BoxDecoration(
-                              color: currentIndex == i
-                                  ? KitTheme.wheat
-                                  : const Color(0xFF163154),
-                              borderRadius: BorderRadius.circular(22),
-                            ),
-                            child: Text(
-                              labels[i],
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontFamily: 'Baskerville',
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
+                      child: GestureDetector(
+                        onTap: () {
+                          ref.read(navigationIndexProvider.notifier).state = i;
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(
                                 color: currentIndex == i
-                                    ? KitTheme.navy
-                                    : KitTheme.cream,
+                                    ? KitTheme.brine
+                                    : Colors.transparent,
+                                width: 3,
                               ),
+                            ),
+                          ),
+                          child: Text(
+                            labels[i],
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontFamily: 'Futura',
+                              fontSize: 15,
+                              fontWeight: currentIndex == i
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: currentIndex == i
+                                  ? KitTheme.brine
+                                  : const Color(0xFF7A746A),
                             ),
                           ),
                         ),
@@ -69,6 +71,7 @@ class MainNavigator extends ConsumerWidget {
               ),
             ),
           ),
+          const Divider(height: 1),
           Expanded(
             child: Stack(
               children: [

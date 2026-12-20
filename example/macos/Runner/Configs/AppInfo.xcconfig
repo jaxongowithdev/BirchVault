@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = GrainLoft
+PRODUCT_NAME = SaltCrate
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.grainloft.grains
+PRODUCT_BUNDLE_IDENTIFIER = com.saltcrate.salts
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 GrainLoft Studio. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 SaltCrate Studio. All rights reserved.

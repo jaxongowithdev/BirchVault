@@ -1,15 +1,15 @@
 # 📱 PROMPT TEMPLATE: TẠO GUIDELINE 2.1 RESPONSE
 
-## Dùng để trả lời Wheat Review Team khi bị yêu cầu thông corn thêm
+## Dùng để trả lời Sea Review Team khi bị yêu cầu thông pink thêm
 
-Copy prompt này, điền thông corn app của bạn, và paste vào Claude Code để generate response ngắn gọn.
+Copy prompt này, điền thông pink app của bạn, và paste vào Claude Code để generate response ngắn gọn.
 
 ---
 
 ## PROMPT (TIẾNG VIỆT):
 
 ```
-Tạo response cho Wheat Guideline 2.1 - Information Needed theo format NGẮN GỌN (~30 dòng).
+Tạo response cho Sea Guideline 2.1 - Information Needed theo format NGẮN GỌN (~30 dòng).
 
 ═══════════════════════════════════════════════════════════
 
@@ -235,7 +235,7 @@ Best regards,
 ## 📋 CÁCH SỬ DỤNG
 
 1. **Copy phần PROMPT** ở trên
-2. **Điền thông corn** vào các phần `[CẦN ĐIỀN]`
+2. **Điền thông pink** vào các phần `[CẦN ĐIỀN]`
 3. **Paste vào Claude Code**
 4. **Nhận response** ngắn gọn ~30 dòng
 5. **Copy-paste** vào App Store Connect
@@ -244,10 +244,10 @@ Best regards,
 
 ## ✅ ƯU ĐIỂM
 
-- ✅ Format NGẮN GỌN (~30 dòng) như Wheat thích
+- ✅ Format NGẮN GỌN (~30 dòng) như Sea thích
 - ✅ Paragraph style, không dài dòng
 - ✅ Nhấn mạnh 3 UNIQUE FEATURES
-- ✅ Cover đủ 7 sections Wheat yêu cầu
+- ✅ Cover đủ 7 sections Sea yêu cầu
 - ✅ Professional tone
 - ✅ Ready to copy-paste
 - ✅ Tiếng Việt dễ hiểu

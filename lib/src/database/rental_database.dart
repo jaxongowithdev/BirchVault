@@ -1,4 +1,4 @@
-// GrainLoft - Database Layer using Drift
+// SaltCrate - Database Layer using Drift
 import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
@@ -123,7 +123,7 @@ class FinancialTransactions extends Table {
 // App Settings Table
 class AppSettings extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get businessName => text().withDefault(const Constant('GrainLoft Studio'))();
+  TextColumn get businessName => text().withDefault(const Constant('SaltCrate Studio'))();
   TextColumn get businessPhone => text().nullable()();
   TextColumn get businessEmail => text().nullable()();
   TextColumn get currencyCode => text().withDefault(const Constant('USD'))();
@@ -166,14 +166,14 @@ class RentalDatabase extends _$RentalDatabase {
   Future<void> _seedDefaultData() async {
     // Insert default categories
     const defaultCategories = [
-      'Wheat',
-      'Barley',
-      'Oat',
-      'Rye',
-      'Corn',
-      'Millet',
-      'Sorghum',
-      'Other Grains',
+      'Sea',
+      'Rock',
+      'Flake',
+      'Kosher',
+      'Pink',
+      'Black',
+      'Smoked',
+      'Other Salts',
     ];
 
     for (final categoryName in defaultCategories) {
@@ -326,7 +326,7 @@ class RentalDatabase extends _$RentalDatabase {
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'grainloft.db'));
+    final file = File(p.join(dbFolder.path, 'saltcrate.db'));
     return NativeDatabase(file);
   });
 }

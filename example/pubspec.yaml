@@ -1,5 +1,5 @@
 name: rentkit_example
-description: "GrainLoft - Loft grain book"
+description: "SaltCrate - Yard salt book"
 publish_to: 'none'
 version: 1.0.0+1
 environment:

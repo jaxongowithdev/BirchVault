@@ -1,5 +1,5 @@
 name: user_screen
-description: "GrainLoft - Offline loft grain book. Track grains, keepers, sacks, grain fees, and return dates on device. No sign-in and no network."
+description: "SaltCrate - Offline yard salt book. Track salts, salters, crates, salt fees, and return dates on device. No sign-in and no network."
 version: 1.0.0+1
 
 environment:

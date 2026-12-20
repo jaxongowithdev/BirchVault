@@ -1,4 +1,4 @@
-// GrainLoft - Equipment Availability Rest
+// SaltCrate - Equipment Availability Rest
 import 'package:drift/drift.dart' as drift;
 import '../database/rental_database.dart';
 import '../utils/rental_constants.dart';

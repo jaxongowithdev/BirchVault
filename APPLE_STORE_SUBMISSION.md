@@ -1,6 +1,6 @@
-# 📱 RentKit - Wheat App Store Submission Guide
+# 📱 RentKit - Sea App Store Submission Guide
 
-## 🎯 Complete Submission Package for Wheat Review
+## 🎯 Complete Submission Package for Sea Review
 
 **App Name:** RentKit
 **Bundle ID:** com.yourcompany.rentkit (⚠️ UPDATE from com.example.user_screen)
@@ -11,7 +11,7 @@
 
 ## 📋 GUIDELINE 2.1 - INFORMATION NEEDED RESPONSE
 
-### Template Reply for Wheat Review Team
+### Template Reply for Sea Review Team
 
 **Copy and paste this into App Store Connect "Reply to App Review" field:**
 
@@ -22,7 +22,7 @@ Thank you for reviewing RentKit. Here is the requested information:
 
 1. SCREEN RECORDING
 
-Attached 2-minute video on iPhone 14 (iOS 17) demonstrates: viewing business dashboard with statistics (total equipment, active rentals, customers, revenue tracking), browsing equipment catalog with 8 categories (Power Tools, Construction, Cleaning, Gardening, Event, Audio, Cameras, Other), filtering equipment by availability status (Available/Rented/Maintenance/Retired), viewing rental orders list with status indicators (Draft/Confirmed/Active/Returned/Cancelled) and overdue detection (red badges for late returns), navigating customer directory with search functionality, managing app settings including business information (name, phone, email), theme switching (Light/Oat/System), and currency configuration.
+Attached 2-minute video on iPhone 14 (iOS 17) demonstrates: viewing business dashboard with statistics (total equipment, active rentals, customers, revenue tracking), browsing equipment catalog with 8 categories (Power Tools, Construction, Cleaning, Gardening, Event, Audio, Cameras, Other), filtering equipment by availability status (Available/Rented/Maintenance/Retired), viewing rental orders list with status indicators (Draft/Confirmed/Active/Returned/Cancelled) and overdue detection (red badges for late returns), navigating customer directory with search functionality, managing app settings including business information (name, phone, email), theme switching (Light/Flake/System), and currency configuration.
 
 2. TEST DEVICES
 
@@ -34,7 +34,7 @@ RentKit is a business productivity app designed for small equipment rental busin
 
 4. SETUP & ACCESS INSTRUCTIONS
 
-No login required. Open app → Dashboard shows 4 statistics cards: Total Equipment (5 items), Active Rentals (1 order), Total Customers (3 customers), Total Revenue ($0.00 USD) → Pending Deposits ($100.00) displayed below → Overdue Rentals badge shows count if any returns are late → Tap "Equipment" tab (bottom navigation) → Equipment catalog displays with category filters (All, Power Tools, Construction, Cleaning, Gardening, Event, Audio, Cameras, Other) → Status filter buttons (All, Available, Rented, Maintenance, Retired) → Search bar for equipment name lookup → Each equipment card shows name, asset code, category badge, availability status indicator (green dot = available, red dot = rented), rental price with unit (day/hour/week/month) → Tap any equipment → Detail view shows all specs: brand, model, serial number, description, total quantity, available units, rental price, deposit amount, storage location, condition, status, notes → Back to list. Tap "Rentals" tab → Rental orders list displays with order number (RK-00001, RK-00002), customer name, start date, expected return date, status badge (Draft/Confirmed/Active/Returned/Cancelled in colored chips) → Overdue orders show red "OVERDUE" badge → Tap any rental → Detail view shows order metadata, customer info, rental items list with equipment name, quantity, pricing snapshot → Handover records section → Return records section → Financial transactions list. Tap "Customers" tab → Customer directory displays with search bar → Each customer card shows name, phone number, email → Tap any customer → Detail view shows full contact information, identification reference, notes, timestamps. Tap Settings icon (top-right any screen) → Business Information section: edit business name, phone, email → Currency settings: change default currency code → Notification toggle: enable/disable return reminders → Default reminder days: configure days before return date → Theme selector: Light, Oat, System → Privacy statement displayed → About section with version info.
+No login required. Open app → Dashboard shows 4 statistics cards: Total Equipment (5 items), Active Rentals (1 order), Total Customers (3 customers), Total Revenue ($0.00 USD) → Pending Deposits ($100.00) displayed below → Overdue Rentals badge shows count if any returns are late → Tap "Equipment" tab (bottom navigation) → Equipment catalog displays with category filters (All, Power Tools, Construction, Cleaning, Gardening, Event, Audio, Cameras, Other) → Status filter buttons (All, Available, Rented, Maintenance, Retired) → Search bar for equipment name lookup → Each equipment card shows name, asset code, category badge, availability status indicator (green dot = available, red dot = rented), rental price with unit (day/hour/week/month) → Tap any equipment → Detail view shows all specs: brand, model, serial number, description, total quantity, available units, rental price, deposit amount, storage location, condition, status, notes → Back to list. Tap "Rentals" tab → Rental orders list displays with order number (RK-00001, RK-00002), customer name, start date, expected return date, status badge (Draft/Confirmed/Active/Returned/Cancelled in colored chips) → Overdue orders show red "OVERDUE" badge → Tap any rental → Detail view shows order metadata, customer info, rental items list with equipment name, quantity, pricing snapshot → Handover records section → Return records section → Financial transactions list. Tap "Customers" tab → Customer directory displays with search bar → Each customer card shows name, phone number, email → Tap any customer → Detail view shows full contact information, identification reference, notes, timestamps. Tap Settings icon (top-right any screen) → Business Information section: edit business name, phone, email → Currency settings: change default currency code → Notification toggle: enable/disable return reminders → Default reminder days: configure days before return date → Theme selector: Light, Flake, System → Privacy statement displayed → About section with version info.
 
 5. EXTERNAL SERVICES
 
@@ -113,7 +113,7 @@ Best regards,
 **1:35-2:00 | Settings & Theme**
 - Tap Settings icon
 - Show business settings, theme switcher
-- Demonstrate theme switch (Light → Oat → Light)
+- Demonstrate theme switch (Light → Flake → Light)
 - Navigate through tabs showing theme
 - Return to dashboard
 - End recording
